@@ -1,4 +1,5 @@
 import React from "react";
+import { SectionHeader } from "./SectionHeader";
 
 // TypeScript interfaces for the deadline item data structure
 interface ScheduleItem {
@@ -39,45 +40,28 @@ const ScheduleSection = () => {
     const totalSchedules = DEADLINES_DATA.length;
 
     return (
-        <section className="py-10">
+        <section className="">
             {/* Core Tactical Terminal Enclosure - Synchronized with Gold Standard Chassis */}
             <div className="relative p-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
 
                 {/* Background Blueprint Matrix Grid Pattern */}
-                <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none z-0"></div>
+                <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-size-[14px_14px] pointer-events-none z-0"></div>
 
                 {/* Programmatically Generated Schedule Matrix Background Watermarks */}
                 {SCHEDULE_WATERMARK_POSITIONS.map((position, idx) => (
                     <div
                         key={idx}
-                        className={`absolute top-20 ${position} text-9xl font-black text-zinc-900/[0.02] font-mono pointer-events-none transform -rotate-6 z-0 uppercase`}
+                        className={`absolute top-20 ${position} text-9xl font-black text-zinc-900/2 font-mono pointer-events-none transform -rotate-6 z-0 uppercase`}
                     >
                         {SCHEDULE_WATERMARK_TEXT}
                     </div>
                 ))}
 
-                {/* Header Module - Wrapped exactly the same layout signature as TaskSection */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 p-4 bg-zinc-100 border border-zinc-300 relative z-10 font-mono clip-corner">
-                    <div>
-                        <div className="flex items-center gap-2 mb-1">
-                            {/* Matching Plated Layout with Black Left Boundary Accent Tag */}
-                            <h2 className="text-xl font-bold text-zinc-900 uppercase tracking-wide border-l-4 border-l-black pl-3 pr-2 py-0.5">
-                                Расписание
-                            </h2>
-                            <span className="text-[10px] text-zinc-500 font-bold tracking-widest ml-1 bg-zinc-200/60 px-1 py-0.5 rounded-xs">
-                                [{totalSchedules} ENTRIES_LOADED]
-                            </span>
-                        </div>
-                        <p className="text-zinc-500 text-xs uppercase tracking-wider pl-1">
-                            // Мониторинг критических дедлайнов и контрольных точек
-                        </p>
-                    </div>
-
-                    {/* Tactical Navigation Action Node */}
-                    <button className="px-4 py-1.5 bg-zinc-950 border border-zinc-900 text-zinc-100 text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 hover:text-zinc-950 hover:border-zinc-300 transition-all duration-150 clip-corner shadow-xs shrink-0 cursor-pointer">
-                        [ Открыть всё расписание ]
-                    </button>
-                </div>
+                <SectionHeader
+                    title={'Расписание'}
+                    sub_title={`${totalSchedules} ENTRIES_LOADED`}
+                    subtext={'Мониторинг критических дедлайнов и контрольных точек'}
+                    button_text="Открыть всё расписание" />
 
                 {/* Tactical Table Frame Matrix Deployment */}
                 <div className="relative z-10 border border-zinc-300/80 bg-zinc-50/50 clip-corner overflow-hidden">

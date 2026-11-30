@@ -150,7 +150,7 @@ export default function Authenticated({
                 </div>
             </div>
 
-            <main className="relative z-10 pt-28 pb-12">
+            <main className="relative z-10 pt-20 pb-12">
                 {header && (
                     <div className="mx-auto mb-6 px-4 sm:px-8">
                         <div className="clip-corner relative overflow-hidden border border-zinc-300 bg-zinc-300 p-4">
@@ -162,7 +162,7 @@ export default function Authenticated({
                     </div>
                 )}
 
-                <div className="mx-auto px-4 sm:px-8">{children}</div>
+                <div className="mx-auto px-2 sm:px-2">{children}</div>
             </main>
         </div>
     );

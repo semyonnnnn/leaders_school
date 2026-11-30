@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from '@inertiajs/react';
+import { SectionHeader } from "./SectionHeader";
 
 // Types for the materials data structure
 interface LearningMaterial {
@@ -83,7 +84,7 @@ const StudyMaterialsSection = () => {
     const totalMaterials = MATERIALS_DATA.length;
 
     return (
-        <section className="py-10">
+        <section className="">
             {/* Core Tactical Terminal Enclosure - Synchronized with Gold Standard Chassis */}
             <div className="relative p-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
 
@@ -100,30 +101,11 @@ const StudyMaterialsSection = () => {
                     </div>
                 ))}
 
-                {/* Header Module - Wrapped exactly the same layout signature as Gold Standard */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 p-4 bg-zinc-100 border border-zinc-300 relative z-10 font-mono clip-corner">
-                    <div>
-                        <div className="flex items-center gap-2 mb-1">
-                            {/* Plated Layout with Black Left Boundary Accent Tag */}
-                            <h2 className="text-xl font-bold text-zinc-900 uppercase tracking-wide border-l-4 border-l-black pl-3 pr-2 py-0.5">
-                                Материалы
-                            </h2>
-                            <span className="text-[10px] text-zinc-500 font-bold tracking-widest ml-1 bg-zinc-200/60 px-1 py-0.5 rounded-xs">
-                                [{totalMaterials} UNITS_INDEXED]
-                            </span>
-                        </div>
-                        <p className="text-zinc-500 text-xs uppercase tracking-wider pl-1">
-                            // Доступные информационные ресурсы и спецификации
-                        </p>
-                    </div>
-
-                    {/* Tactical Navigation Action Node */}
-                    <Link
-                        href={route('materials.index')}
-                        className="px-4 py-1.5 bg-zinc-950 border border-zinc-900 text-zinc-100 text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 hover:text-zinc-950 hover:border-zinc-300 transition-all duration-150 clip-corner shadow-xs shrink-0 cursor-pointer">
-                        [ Посмотреть все ]
-                    </Link>
-                </div>
+                <SectionHeader
+                    title={'Материалы'}
+                    sub_title={`${totalMaterials} UNITS_INDEXED`}
+                    subtext={'Доступные информационные ресурсы и спецификации'}
+                    button_text="Посмотреть все" />
 
                 {/* Grid Layout Framework Deployment */}
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 relative z-10 items-start">

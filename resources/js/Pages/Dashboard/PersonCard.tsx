@@ -11,8 +11,8 @@ const PersonCard = ({ url, name, alt, info }: PersonCardProps) => {
             <div className="relative p-5 w-fit bg-zinc-50 border border-zinc-300 outline-1 outline-transparent -outline-offset-1 transition-all duration-200 group-hover:border-amber-600 group-hover:bg-amber-50/30 group-hover:shadow-[0_0_12px_rgba(8,145,178,0.1)] clip-corner">
 
                 {/* Visual Intercept Overlay Corner Marks */}
-                <div className="absolute top-0 right-0 w-4 h-[2px] bg-zinc-400 group-hover:bg-amber-600 transition-colors"></div>
-                <div className="absolute top-0 right-0 h-4 w-[2px] bg-zinc-400 group-hover:bg-amber-600 transition-colors"></div>
+                <div className="absolute top-0 right-0 w-4 h-0.5 bg-zinc-400 group-hover:bg-amber-600 transition-colors"></div>
+                <div className="absolute top-0 right-0 h-4 w-0.5 bg-zinc-400 group-hover:bg-amber-600 transition-colors"></div>
 
                 <div className="flex items-center gap-5 relative z-10">
                     {/* COMMS / PILOT ID IMAGE MODULE */}

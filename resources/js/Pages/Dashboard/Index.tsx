@@ -7,7 +7,7 @@ import { UpButton } from "./UpButton";
 export default function Index() {
     return (
         <main
-            className="relative min-h-screen w-full p-8 flex flex-col gap-10 font-mono text-zinc-900 bg-zinc-300"
+            className="relative min-h-screen w-full py-2 px-6 flex flex-col gap-4 font-mono text-zinc-900 bg-zinc-300"
             style={{
                 backgroundImage: `
                     /* X-AXIS: Messy vertical noise with random gaps */

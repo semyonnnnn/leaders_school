@@ -1,3 +1,4 @@
+import { SectionHeader } from "./SectionHeader";
 import { TaskCard } from "./TaskCard";
 
 const TASKS_DATA = [
@@ -32,7 +33,7 @@ const TaskSection = () => {
     const totalTasks = TASKS_DATA.length;
 
     return (
-        <section className="py-10">
+        <section className="">
             {/* Core Tactical Terminal Enclosure - Synchronized with GroupSection Chassis */}
             <div className="relative p-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
 
@@ -49,28 +50,11 @@ const TaskSection = () => {
                     </div>
                 ))}
 
-                {/* Header Module - Wrapped exactly the same layout signature as GroupSection */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 p-4 bg-zinc-100 border border-zinc-300 relative z-10 font-mono clip-corner">
-                    <div>
-                        <div className="flex items-center gap-2 mb-1">
-                            {/* Matching Plated Layout with Black Left Boundary Accent Tag */}
-                            <h2 className="text-xl font-bold text-zinc-900 uppercase tracking-wide border-l-4 border-l-black pl-3 pr-2 py-0.5">
-                                Текущие задачи
-                            </h2>
-                            <span className="text-[10px] text-zinc-500 font-bold tracking-widest ml-1 bg-zinc-200/60 px-1 py-0.5 rounded-xs">
-                                [{totalTasks} задачи_всего]
-                            </span>
-                        </div>
-                        <p className="text-zinc-500 text-xs uppercase tracking-wider pl-1">
-                            // Назначенные системные операционные директивы
-                        </p>
-                    </div>
-
-                    {/* Tactical Navigation Action Node */}
-                    <button className="px-4 py-1.5 bg-zinc-950 border border-zinc-900 text-zinc-100 text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 hover:text-zinc-950 hover:border-zinc-300 transition-all duration-150 clip-corner shadow-xs shrink-0 cursor-pointer">
-                        [ Посмотреть все ]
-                    </button>
-                </div>
+                <SectionHeader
+                    title={'Текущие задачи'}
+                    sub_title={`${totalTasks} задачи_всего`}
+                    subtext={'Назначенные системные операционные директивы'}
+                    button_text="Посмотреть все" />
 
                 {/* Grid Array Deployment Frame */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
