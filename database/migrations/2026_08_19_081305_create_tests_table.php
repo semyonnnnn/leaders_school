@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('minPoints')->default(1);
             $table->unsignedInteger('maxPoints')->default(1);
 
-            $table->boolean('is_published')->default(true);
+            $table->boolean('is_published')->default(false);
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 
             $table->timestamps();

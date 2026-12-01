@@ -69,6 +69,7 @@ class TestAttemptRepository
         return Test::select(['id', 'title', 'description', 'content', 'user_id', 'created_at', 'updated_at'])
             ->with('materials:id,title')
             ->where('user_id', '!=', $userId)
+            ->where('is_published', true)
             ->whereDoesntHave('testAttempts', fn($q) => $q->where('user_id', $userId))
             ->latest()
             ->paginate(6, ['*'], 'available_page')
