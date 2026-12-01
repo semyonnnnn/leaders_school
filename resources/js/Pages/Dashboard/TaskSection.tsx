@@ -35,7 +35,7 @@ const TaskSection = () => {
     return (
         <section className="">
             {/* Core Tactical Terminal Enclosure - Synchronized with GroupSection Chassis */}
-            <div className="relative p-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
+            <div className="relative py-2 px-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
 
                 {/* Background Blueprint Matrix Grid Pattern */}
                 <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none z-0"></div>
@@ -44,7 +44,7 @@ const TaskSection = () => {
                 {TASK_WATERMARK_POSITIONS.map((position, idx) => (
                     <div
                         key={idx}
-                        className={`absolute top-20 ${position} text-9xl font-black text-zinc-900/[0.02] font-mono pointer-events-none transform -rotate-6 z-0 uppercase`}
+                        className={`absolute top-20 ${position} text-9xl font-black text-zinc-900/2 font-mono pointer-events-none transform -rotate-6 z-0 uppercase`}
                     >
                         {TASK_WATERMARK_TEXT}
                     </div>

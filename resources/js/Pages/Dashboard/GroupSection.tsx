@@ -24,7 +24,7 @@ const WATERMARK_POSITIONS = ["left-[10%]", "left-[70%]"];
 const GroupSection = () => (
     <section className="">
         {/* Core Tactical Terminal Enclosure */}
-        <div className="relative p-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
+        <div className="relative py-2 px-8 bg-zinc-50 border border-zinc-300 overflow-hidden select-none clip-corner">
 
             {/* Structural Background Blueprint Matrix Grid */}
             <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none z-0"></div>

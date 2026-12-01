@@ -42,9 +42,7 @@ export default function Index({
         type: null,
     });
 
-    console.log("my_tests:", my_tests);
 
-    // Directly extract flash from page props
     const { flash } = usePage<PageProps<{ flash: CustomFlashProps }>>().props;
 
 
@@ -247,35 +245,21 @@ export default function Index({
 
                         {/* TAB SWITCHER BUTTONS */}
                         <div className="mt-4 flex w-full flex-wrap items-center gap-2 lg:mt-0 lg:w-auto">
-                            <button
-                                onClick={() => handleTabChange('available')}
-                                className={`clip-corner cursor-pointer border-2 px-6 py-3 text-sm font-black tracking-[0.15em] uppercase shadow-xs transition-all duration-200 ${active_tab === 'available'
-                                    ? 'border-zinc-950 bg-amber-500 text-zinc-950'
-                                    : 'border-amber-500 bg-zinc-950 text-amber-500 hover:bg-amber-500 hover:text-zinc-950'
-                                    }`}
-                            >
-                                [ 01_ДОСТУПНЫЕ ]
-                            </button>
-
-                            <button
-                                onClick={() => handleTabChange('completed')}
-                                className={`clip-corner cursor-pointer border-2 px-6 py-3 text-sm font-black tracking-[0.15em] uppercase shadow-xs transition-all duration-200 ${active_tab === 'completed'
-                                    ? 'border-zinc-950 bg-amber-500 text-zinc-950'
-                                    : 'border-amber-500 bg-zinc-950 text-amber-500 hover:bg-amber-500 hover:text-zinc-950'
-                                    }`}
-                            >
-                                [ 02_ЗАВЕРШЕННЫЕ ]
-                            </button>
-
-                            <button
-                                onClick={() => handleTabChange('my')}
-                                className={`clip-corner cursor-pointer border-2 px-6 py-3 text-sm font-black tracking-[0.15em] uppercase shadow-xs transition-all duration-200 ${active_tab === 'my'
-                                    ? 'border-zinc-950 bg-amber-500 text-zinc-950'
-                                    : 'border-amber-500 bg-zinc-950 text-amber-500 hover:bg-amber-500 hover:text-zinc-950'
-                                    }`}
-                            >
-                                [ 03_МОИ ]
-                            </button>
+                            <TestButton
+                                title={'01_ДОСТУПНЫЕ'}
+                                tab={'available'}
+                                active_tab={active_tab}
+                                handleTabChange={handleTabChange} />
+                            <TestButton
+                                title={'02_ЗАВЕРШЕННЫЕ'}
+                                tab={'completed'}
+                                active_tab={active_tab}
+                                handleTabChange={handleTabChange} />
+                            <TestButton
+                                title={'03_МОИ'}
+                                tab={'my'}
+                                active_tab={active_tab}
+                                handleTabChange={handleTabChange} />
                         </div>
                     </div>
 
@@ -312,5 +296,24 @@ export default function Index({
                 </div>
             </main>
         </AuthenticatedLayout>
+    );
+}
+interface TestButtonProps {
+    tab: TabType;
+    title: string;
+    active_tab: TabType;
+    handleTabChange: (tab: TabType) => void;
+}
+const TestButton = ({ tab, title, active_tab, handleTabChange }: TestButtonProps) => {
+    return (
+        <button
+            onClick={() => handleTabChange(tab)}
+            className={`clip-corner cursor-pointer border-2 px-6 py-3 text-sm font-black tracking-[0.15em] uppercase shadow-xs transition-all duration-200 ${active_tab === tab
+                ? 'border-zinc-950 bg-amber-500 text-zinc-950'
+                : 'border-amber-500 bg-zinc-950 text-amber-500 hover:bg-amber-500 hover:text-zinc-950'
+                }`}
+        >
+            [ {title} ]
+        </button>
     );
 }
