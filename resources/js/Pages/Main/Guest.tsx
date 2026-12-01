@@ -19,6 +19,7 @@ export default function Welcome({ auth }: Props) {
       {auth?.user ? (
         /* Target View Frame for Active Sessions */
         <AuthenticatedLayout>
+          <Head title="Главная" />
           <Dashboard />
         </AuthenticatedLayout>
       ) : (

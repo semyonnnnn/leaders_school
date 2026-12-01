@@ -1,4 +1,4 @@
-import { Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 import { Pagination } from '@/components/custom/Pagination';
@@ -135,6 +135,7 @@ export default function Index({
 
     return (
         <AuthenticatedLayout>
+            <Head title="Тесты" />
             {/* DELETE CONFIRMATION MODAL */}
             <DeleteTestConfirmationModal
                 isOpen={deleteModal.isOpen}
@@ -150,10 +151,10 @@ export default function Index({
                 itemName={deleteModal.title}
             />
 
-            <main className="relative flex min-h-screen flex-col gap-8 bg-linear-to-r from-zinc-200/70 via-zinc-200/40 to-zinc-300/30 p-4 font-mono select-none md:p-8">
+            <main className="relative flex min-h-screen flex-col gap-4 bg-linear-to-r from-zinc-200/70 via-zinc-200/40 to-zinc-300/30 px-4 py-1 font-mono select-none md:px-4 md:py-1">
                 {/* ГЛОБАЛЬНАЯ ПАНЕЛЬ ПОИСКА И НАВИГАЦИЯ */}
-                <div className="relative z-20 flex flex-col justify-between gap-6 border-b-2 border-white bg-transparent pb-6 md:flex-row md:items-center">
-                    <div className="flex flex-wrap items-center gap-4 border-2 border-zinc-300 bg-white px-3 py-2">
+                <div className="relative z-20 mt-1 flex flex-col justify-between gap-6 border-b-2 border-white bg-transparent pb-3 md:flex-row md:items-center">
+                    <div className="flex flex-wrap items-center gap-4 border-2 border-zinc-300 bg-white px-2 py-1">
                         <span className="font-black text-amber-500">//</span>
                         <span className="text-xs font-black tracking-widest text-zinc-900 uppercase">
                             ТЕРМИНАЛ УПРАВЛЕНИЯ ПРОТОКОЛАМИ
@@ -161,21 +162,13 @@ export default function Index({
                     </div>
 
                     <div className="relative flex w-full flex-1 gap-4 md:w-2/3 lg:w-1/2">
-                        <div className="flex items-center gap-3 border-2 border-zinc-300 bg-white px-3 py-2">
-                            <span className="text-lg font-black text-amber-500">
-                                //
-                            </span>
-                            <h2 className="text-sm font-black tracking-widest whitespace-nowrap text-zinc-900 uppercase md:text-base">
-                                ПОИСК ПО БАЗЕ
-                            </h2>
-                        </div>
 
                         <input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => handleSearchChange(e.target.value)}
                             placeholder="Введите наименование протокола для фильтрации..."
-                            className="clip-corner w-full border-none bg-zinc-200/90 px-4 py-3 text-xs font-bold tracking-wider text-zinc-950 uppercase placeholder-zinc-600 outline-hidden focus:ring-0 md:text-sm"
+                            className="clip-corner w-full border-none bg-zinc-200/90 px-3 py-2 text-xs font-bold tracking-wider text-zinc-950 uppercase placeholder-zinc-600 outline-hidden focus:ring-0 md:text-sm"
                         />
 
                         {searchQuery && (
@@ -190,7 +183,7 @@ export default function Index({
                 </div>
 
                 {/* PERSISTENT WRAPPER FOR TABS & CONTROLS */}
-                <div className="clip-corner relative z-10 flex flex-col gap-8 overflow-hidden rounded-xs border-2 border-zinc-400/90 bg-zinc-50 p-6 shadow-md md:p-8">
+                <div className="clip-corner relative z-10 flex flex-col gap-8 overflow-hidden rounded-xs border-2 border-zinc-400/90 bg-zinc-50 p-3 shadow-md md:p-8">
                     <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-size-[16px_16px] opacity-[0.04]"></div>
 
                     {WATERMARK_LAYOUT_MAP.map((position, idx) => (
@@ -202,9 +195,9 @@ export default function Index({
                         </div>
                     ))}
 
-                    <div className="clip-corner relative z-10 flex flex-col items-start justify-between gap-6 border-2 border-zinc-300 bg-zinc-100 p-5 shadow-xs lg:flex-row lg:items-center">
-                        {/* CONDITIONAL HEADERS & PERMANENT CREATE BUTTON */}
-                        <div className="flex flex-wrap items-center gap-6">
+                    <div className="clip-corner relative z-10 flex flex-col items-stretch justify-between gap-4 border-2 border-zinc-300 bg-zinc-100 px-3 py-2 shadow-xs xl:flex-row xl:items-center xl:gap-6">
+                        {/* CONDITIONAL HEADERS */}
+                        <div className="flex min-w-0 flex-wrap items-center gap-4 border-b-2 border-gray-400 pb-4 xl:border-r-2 xl:border-b-0 xl:pr-6 xl:pb-0">
                             {active_tab === 'available' && (
                                 <TestTabHeader
                                     title="Доступные Тесты"
@@ -232,34 +225,36 @@ export default function Index({
                                     accentColor="bg-blue-500"
                                 />
                             )}
-                            <div className="hidden items-center lg:flex">
-                                <div className="mx-6 block h-10 border-r-2 border-gray-400"></div>
-                                <Link
-                                    href={route('tests.create')}
-                                    className="group clip-corner relative h-fit cursor-pointer border-2 border-amber-500 bg-amber-500/10 px-6 py-3 text-sm font-black tracking-[0.15em] text-nowrap text-black uppercase shadow-xs transition-all duration-200 hover:bg-amber-500 hover:text-zinc-950"
-                                >
-                                    [ 00_СОЗДАТЬ_ТЕСТ ]
-                                </Link>
-                            </div>
                         </div>
 
-                        {/* TAB SWITCHER BUTTONS */}
-                        <div className="mt-4 flex w-full flex-wrap items-center gap-2 lg:mt-0 lg:w-auto">
-                            <TestButton
-                                title={'01_ДОСТУПНЫЕ'}
-                                tab={'available'}
-                                active_tab={active_tab}
-                                handleTabChange={handleTabChange} />
-                            <TestButton
-                                title={'02_ЗАВЕРШЕННЫЕ'}
-                                tab={'completed'}
-                                active_tab={active_tab}
-                                handleTabChange={handleTabChange} />
-                            <TestButton
-                                title={'03_МОИ'}
-                                tab={'my'}
-                                active_tab={active_tab}
-                                handleTabChange={handleTabChange} />
+                        {/* TAB SWITCHER & CREATE BUTTONS */}
+                        <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-2 sm:justify-start xl:w-auto xl:flex-nowrap">
+                            <Link
+                                href={route('tests.create')}
+                                className="group clip-corner relative h-fit cursor-pointer border-2 border-amber-500 bg-amber-500/10 px-3 py-1 text-sm font-black tracking-[0.15em] whitespace-nowrap text-black uppercase shadow-xs transition-all duration-200 hover:bg-amber-500 hover:text-zinc-950 sm:mr-4 xl:mr-6"
+                            >
+                                [ 00_СОЗДАТЬ_ТЕСТ ]
+                            </Link>
+                            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                                <TestButton
+                                    title={'01_ДОСТУПНЫЕ'}
+                                    tab={'available'}
+                                    active_tab={active_tab}
+                                    handleTabChange={handleTabChange}
+                                />
+                                <TestButton
+                                    title={'02_ЗАВЕРШЕННЫЕ'}
+                                    tab={'completed'}
+                                    active_tab={active_tab}
+                                    handleTabChange={handleTabChange}
+                                />
+                                <TestButton
+                                    title={'03_МОИ'}
+                                    tab={'my'}
+                                    active_tab={active_tab}
+                                    handleTabChange={handleTabChange}
+                                />
+                            </div>
                         </div>
                     </div>
 
@@ -308,7 +303,7 @@ const TestButton = ({ tab, title, active_tab, handleTabChange }: TestButtonProps
     return (
         <button
             onClick={() => handleTabChange(tab)}
-            className={`clip-corner cursor-pointer border-2 px-6 py-3 text-sm font-black tracking-[0.15em] uppercase shadow-xs transition-all duration-200 ${active_tab === tab
+            className={`clip-corner cursor-pointer border-2 px-3 py-1 text-sm font-black tracking-[0.15em] whitespace-nowrap uppercase shadow-xs transition-all duration-200 ${active_tab === tab
                 ? 'border-zinc-950 bg-amber-500 text-zinc-950'
                 : 'border-amber-500 bg-zinc-950 text-amber-500 hover:bg-amber-500 hover:text-zinc-950'
                 }`}

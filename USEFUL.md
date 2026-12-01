@@ -1,4 +1,23 @@
-1. win 125%: chrome 80% = windows 100% * chrome 100%;
-2. win 125%: chrome 120% = windows 100% * chrome 100%;
+## Display Scaling Quick Reference 
+#### [windows 125 % scale]
 
-to map server as folder => ```net use Z: \\sshfs\<username>@<server ip>```
+* **Baseline (`100%` effective scale):**
+  `Win 125% * Chrome 80% = Win 100% * Chrome 100%`
+* **Simulating `150%` Laptop Scaling:**
+  `Win 125% * Chrome 120% = Win 150% * Chrome 100%`
+
+---
+
+## Map Remote Server as Network Drive (Windows SSHFS)
+
+```cmd
+net use Z: \\sshfs\<username>@<server ip>
+```
+
+---
+
+## Publish Spatie Laravel Permission Assets
+
+```bash
+php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
+```

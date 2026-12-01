@@ -77,7 +77,7 @@ export default function Authenticated({
                             href_route="materials.index"
                             name="материалы"
                         />
-                        <MenuItem href_route="users.index" name="группа" />
+                        <MenuItem href_route="users.index" name="пользователи" />
                     </nav>
                 </div>
 
@@ -150,7 +150,7 @@ export default function Authenticated({
                 </div>
             </div>
 
-            <main className="relative z-10 pt-20 pb-12">
+            <main className="relative z-10 pt-14 pb-12">
                 {header && (
                     <div className="mx-auto mb-6 px-4 sm:px-8">
                         <div className="clip-corner relative overflow-hidden border border-zinc-300 bg-zinc-300 p-4">

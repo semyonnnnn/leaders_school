@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { usePage, router } from "@inertiajs/react";
+import { usePage, router, Head } from "@inertiajs/react";
 ////////////////////////////////////////////////
 import { MaterialCover } from "./Partials/MaterialCover";
 import { PageProps, UploadType } from '@/types';
@@ -44,6 +44,7 @@ export default function Index({ materials }: PageProps<UploadType>) {
 
     return (
         <AuthenticatedLayout>
+            <Head title="Материалы" />
             <main className="min-h-screen bg-linear-to-r from-zinc-200/70 via-zinc-200/40 to-zinc-300/30 p-4 md:p-8 flex flex-col gap-8 relative select-none">
                 {message && <PopUp message={message} handleClick={() => {
                     setMessage(null);

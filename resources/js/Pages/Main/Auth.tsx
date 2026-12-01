@@ -21,8 +21,8 @@ export default function Welcome({ }: PageProps<{}>) {
 
   return (
     <>
-      <Head title="Main" />
       <AuthenticatedLayout >
+        <Head title="Главная" />
         <Dashboard />
       </AuthenticatedLayout>
     </>

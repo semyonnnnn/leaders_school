@@ -2,10 +2,10 @@ export default function ApplicationLogo() {
     return (
         <div className="flex justify-center gap-3 items-center select-none font-mono">
             {/* Logo Image Wrapper - Styled as a high-tech viewport */}
-            <div className="relative w-12 h-12 flex items-center justify-center bg-zinc-100 border border-zinc-300 clip-corner shrink-0">
+            <div className="relative w-9 h-9 flex items-center justify-center bg-zinc-100 border border-zinc-300 clip-corner shrink-0">
                 <img
                     src='/logo.png'
-                    className='w-12 h-12 object-contain select-none cursor-pointer filter grayscale contrast-150 mix-blend-multiply'
+                    className='w-9 h-9 object-contain select-none cursor-pointer filter grayscale contrast-150 mix-blend-multiply'
                     alt="SYS_LOGO"
                 />
             </div>
