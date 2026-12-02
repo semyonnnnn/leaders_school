@@ -167,9 +167,6 @@ export default function Create({ auth, materials }: PageProps<{ materials: Mater
         material_ids: [],
     });
 
-    const [titleState, setTitleState] = useState('');
-    const [descriptionState, setDescriptionState] = useState('');
-
     const [questionText, setQuestionText] = useState('');
     const [questionValue, setQuestionValue] = useState<number>(1);
     const [answers, setAnswers] = useState<[string, string, string, string]>(['', '', '', '']);
@@ -181,12 +178,10 @@ export default function Create({ auth, materials }: PageProps<{ materials: Mater
     const [targetQuestionId, setTargetQuestionId] = useState<string | null>(null);
 
     const handleTitleChange = (val: string) => {
-        setTitleState(val);
         setData('title', val);
     };
 
     const handleDescriptionChange = (val: string) => {
-        setDescriptionState(val);
         setData('description', val);
     };
 
@@ -347,148 +342,162 @@ export default function Create({ auth, materials }: PageProps<{ materials: Mater
                         </span>
                     </div>
 
-                    <div className="mb-4">
-                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
-                            Наименование Теста
-                        </label>
-                        <input
-                            type="text"
-                            name="title"
-                            value={titleState}
-                            onChange={(e) => handleTitleChange(e.target.value)}
-                            placeholder="ВВЕДИТЕ НАЗВАНИЕ..."
-                            required
-                            className="w-full bg-zinc-100/90 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2.5 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
-                        />
-                        {errors.title && <p className="text-red-700 text-[10px] font-bold mt-1 uppercase">{errors.title}</p>}
-                    </div>
-
-                    <div className="mb-4">
-                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
-                            Описание и Инструкции
-                        </label>
-                        <textarea
-                            rows={3}
-                            name="description"
-                            value={descriptionState}
-                            onChange={(e) => handleDescriptionChange(e.target.value)}
-                            placeholder="УКАЖИТЕ ОСНОВНЫЕ ТРЕБОВАНИЯ И ВВОДНЫЕ..."
-                            className="w-full bg-zinc-100/90 text-zinc-950 placeholder-zinc-500 text-xs p-3 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner resize-none"
-                        />
-                        {errors.description && <p className="text-red-700 text-[10px] font-bold mt-1 uppercase">{errors.description}</p>}
-                    </div>
-
-                    <div className="mb-6">
-                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
-                            Материалы Теста
-                        </label>
-                        <MaterialPicker
-                            materials={materials}
-                            selectedIds={data.material_ids}
-                            onChange={(ids) => setData('material_ids', ids)}
-                        />
-                        {errors.material_ids && <p className="text-red-700 text-[10px] font-bold mt-1 uppercase">{errors.material_ids}</p>}
-                    </div>
-
-                    <div className="pt-4 border-t-2 border-zinc-400">
-                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-3">
-                            // ДОБАВЛЕНИЕ ВОПРОСА
-                        </label>
-
-                        <div className="bg-zinc-200/80 p-4 border-2 border-zinc-400 clip-corner">
-                            <div className="mb-4 flex gap-3">
-                                <div className='w-full'>
-                                    <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
-                                        Текст Вопроса
-                                    </label>
-                                    <input
-                                        type="text"
-                                        value={questionText}
-                                        onChange={(e) => {
-                                            setQuestionText(e.target.value);
-                                            if (draftError) setDraftError(null);
-                                        }}
-                                        placeholder="ВВЕДИТЕ ТЕКСТ ВОПРОСА..."
-                                        className="w-full bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
-                                        Цена Вопроса [1 - 5]
-                                    </label>
-                                    <input
-                                        type="text"
-                                        inputMode="numeric"
-                                        value={questionValue}
-                                        onChange={(e) => {
-                                            setQuestionValue(clampQuestionValue(e.target.value));
-                                            if (draftError) setDraftError(null);
-                                        }}
-                                        placeholder="1-5"
-                                        className="w-40 bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
-                                    />
-                                </div>
-                            </div>
-
+                    <div className='flex xl:flex-row flex-col justify-between gap-10'>
+                        {/* FIRST DIV (Left Column) — add `flex flex-col` */}
+                        <div className="flex flex-1 w-full min-w-0 flex-col xl:w-2/5">
+                            {/* 1. Title (fixed natural height) */}
                             <div className="mb-4">
-                                <label className="block text-[10px] font-black text-zinc-600 uppercase mb-2">
-                                    Варианты Ответов (Отметьте правильный)
+                                <label className="mb-1 block text-[10px] font-black text-zinc-600 uppercase">
+                                    Наименование Теста
                                 </label>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                    {answers.map((answer, index) => (
-                                        <div
-                                            key={index}
-                                            className={`flex items-center gap-2 p-2 border-2 clip-corner transition-colors ${correctIndex === index
-                                                ? 'bg-emerald-950/10 border-emerald-600'
-                                                : 'bg-zinc-100 border-zinc-400'
-                                                }`}
-                                        >
-                                            <button
-                                                type="button"
-                                                onClick={() => setCorrectIndex(index)}
-                                                className={`w-5 h-5 flex items-center justify-center border-2 clip-corner transition-all cursor-pointer shrink-0 ${correctIndex === index
-                                                    ? 'bg-emerald-500 border-emerald-600 text-zinc-950'
-                                                    : 'bg-zinc-300 border-zinc-500 text-transparent hover:border-zinc-700'
-                                                    }`}
-                                            >
-                                                <span className="text-[10px] font-black font-mono">✓</span>
-                                            </button>
-
-                                            <input
-                                                type="text"
-                                                value={answer}
-                                                onChange={(e) => handleAnswerChange(index, e.target.value)}
-                                                placeholder={`ОТВЕТ #${index + 1}...`}
-                                                className="flex-1 bg-transparent text-zinc-950 placeholder-zinc-500 text-xs font-bold py-1.5 border-b-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider transition-colors"
-                                            />
-
-                                            <span
-                                                className={`text-[9px] font-black uppercase px-1.5 py-0.5 clip-corner shrink-0 ${correctIndex === index
-                                                    ? 'bg-emerald-500 text-zinc-950'
-                                                    : 'bg-zinc-300 text-zinc-600'
-                                                    }`}
-                                            >
-                                                {correctIndex === index ? 'ВЕРНО' : 'ОШИБКА'}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
+                                <input
+                                    type="text"
+                                    name="title"
+                                    // value={titleState}
+                                    onChange={(e) => handleTitleChange(e.target.value)}
+                                    placeholder="ВВЕДИТЕ НАЗВАНИЕ..."
+                                    required
+                                    className="clip-corner w-full border-2 border-zinc-400 bg-zinc-100/90 px-3 py-2.5 text-xs font-bold tracking-wider text-zinc-950 uppercase placeholder-zinc-500 outline-hidden focus:border-amber-600"
+                                />
+                                {errors.title && <p className="mt-1 text-[10px] font-bold text-red-700 uppercase">{errors.title}</p>}
                             </div>
 
-                            {draftError && (
-                                <p className="text-red-700 text-[10px] font-bold mb-3 uppercase">
-                                    [ ОШИБКА ]: {draftError}
-                                </p>
-                            )}
+                            {/* 2. Description Wrapper — add `flex flex-1 flex-col` */}
+                            <div className="mb-4 flex flex-1 flex-col">
+                                <label className="mb-1 block text-[10px] font-black text-zinc-600 uppercase">
+                                    Описание и Инструкции
+                                </label>
+                                {/* Textarea — add `flex-1` (and keep `min-h-24` so it doesn't shrink too small on mobile) */}
+                                <textarea
+                                    rows={3}
+                                    name="description"
+                                    // value={descriptionState}
+                                    onChange={(e) => handleDescriptionChange(e.target.value)}
+                                    placeholder="УКАЖИТЕ ОСНОВНЫЕ ТРЕБОВАНИЯ И ВВОДНЫЕ..."
+                                    className="clip-corner min-h-24 w-full flex-1 resize-none border-2 border-zinc-400 bg-zinc-100/90 p-3 text-xs font-bold tracking-wider text-zinc-950 uppercase placeholder-zinc-500 outline-hidden focus:border-amber-600"
+                                />
+                                {errors.description && <p className="mt-1 text-[10px] font-bold text-red-700 uppercase">{errors.description}</p>}
+                            </div>
 
-                            <button
-                                type="button"
-                                onClick={handleAddQuestion}
-                                className="w-full py-2 bg-zinc-950 border-2 border-amber-500 text-amber-500 text-xs font-black uppercase tracking-wider hover:bg-amber-500 hover:text-zinc-950 transition-colors clip-corner cursor-pointer"
-                            >
-                                + ДОБАВИТЬ ВОПРОС В ТЕСТ
-                            </button>
+                            {/* 3. Materials (fixed natural height at bottom, drop `mb-6` on desktop so bottom edges align) */}
+                            <div className="mb-6 lg:mb-0">
+                                <label className="mb-1 block text-[10px] font-black text-zinc-600 uppercase">
+                                    Материалы Теста
+                                </label>
+                                <MaterialPicker
+                                    materials={materials}
+                                    selectedIds={data.material_ids}
+                                    onChange={(ids) => setData('material_ids', ids)}
+                                />
+                                {errors.material_ids && <p className="mt-1 text-[10px] font-bold text-red-700 uppercase">{errors.material_ids}</p>}
+                            </div>
+                        </div>
+
+
+                        <div className="w-full border-t-2 border-zinc-400 xl:w-0 xl:self-stretch xl:border-t-0 xl:border-l-2" />
+
+
+
+                        <div className="pt-4 xl:w-3/5">
+                            <label className="block text-[10px] font-black text-zinc-600 uppercase mb-3">
+                            // ДОБАВЛЕНИЕ ВОПРОСА
+                            </label>
+
+                            <div className="bg-zinc-200/80 p-4 border-2 border-zinc-400 clip-corner">
+                                <div className="mb-4 flex gap-3">
+                                    <div className='w-full'>
+                                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
+                                            Текст Вопроса
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={questionText}
+                                            onChange={(e) => {
+                                                setQuestionText(e.target.value);
+                                                if (draftError) setDraftError(null);
+                                            }}
+                                            placeholder="ВВЕДИТЕ ТЕКСТ ВОПРОСА..."
+                                            className="w-full bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-[10px] font-black text-zinc-600 uppercase mb-1">
+                                            Цена Вопроса [1 - 5]
+                                        </label>
+                                        <input
+                                            type="text"
+                                            inputMode="numeric"
+                                            value={questionValue}
+                                            onChange={(e) => {
+                                                setQuestionValue(clampQuestionValue(e.target.value));
+                                                if (draftError) setDraftError(null);
+                                            }}
+                                            placeholder="1-5"
+                                            className="w-40 bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="mb-4">
+                                    <label className="block text-[10px] font-black text-zinc-600 uppercase mb-2">
+                                        Варианты Ответов (Отметьте правильный)
+                                    </label>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                        {answers.map((answer, index) => (
+                                            <div
+                                                key={index}
+                                                className={`flex items-center gap-2 p-2 border-2 clip-corner transition-colors ${correctIndex === index
+                                                    ? 'bg-emerald-950/10 border-emerald-600'
+                                                    : 'bg-zinc-100 border-zinc-400'
+                                                    }`}
+                                            >
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setCorrectIndex(index)}
+                                                    className={`w-5 h-5 flex items-center justify-center border-2 clip-corner transition-all cursor-pointer shrink-0 ${correctIndex === index
+                                                        ? 'bg-emerald-500 border-emerald-600 text-zinc-950'
+                                                        : 'bg-zinc-300 border-zinc-500 text-transparent hover:border-zinc-700'
+                                                        }`}
+                                                >
+                                                    <span className="text-[10px] font-black font-mono">✓</span>
+                                                </button>
+
+                                                <input
+                                                    type="text"
+                                                    value={answer}
+                                                    onChange={(e) => handleAnswerChange(index, e.target.value)}
+                                                    placeholder={`ОТВЕТ #${index + 1}...`}
+                                                    className="flex-1 bg-transparent text-zinc-950 placeholder-zinc-500 text-xs font-bold py-1.5 border-b-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider transition-colors"
+                                                />
+
+                                                <span
+                                                    className={`text-[9px] font-black uppercase px-1.5 py-0.5 clip-corner shrink-0 ${correctIndex === index
+                                                        ? 'bg-emerald-500 text-zinc-950'
+                                                        : 'bg-zinc-300 text-zinc-600'
+                                                        }`}
+                                                >
+                                                    {correctIndex === index ? 'ВЕРНО' : 'ОШИБКА'}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {draftError && (
+                                    <p className="text-red-700 text-[10px] font-bold mb-3 uppercase">
+                                        [ ОШИБКА ]: {draftError}
+                                    </p>
+                                )}
+
+                                <button
+                                    type="button"
+                                    onClick={handleAddQuestion}
+                                    className="w-full py-2 bg-zinc-950 border-2 border-amber-500 text-amber-500 text-xs font-black uppercase tracking-wider hover:bg-amber-500 hover:text-zinc-950 transition-colors clip-corner cursor-pointer"
+                                >
+                                    + ДОБАВИТЬ ВОПРОС В ТЕСТ
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -520,36 +529,6 @@ export default function Create({ auth, materials }: PageProps<{ materials: Mater
                             <span className="text-[10px] font-mono text-zinc-600 font-black uppercase">
                                 ОЧЕРЕДЬ ЗАПИСИ
                             </span>
-                        </div>
-
-                        <div className="bg-zinc-200/90 p-4 border-2 border-zinc-400 clip-corner mb-2 space-y-3">
-                            <span className="text-[10px] font-black text-amber-700 uppercase tracking-widest block mb-1">
-                                // ДАННЫЕ ТЕСТА (СИНХРОНИЗИРОВАНО)
-                            </span>
-                            <div>
-                                <label className="block text-[9px] font-black text-zinc-600 uppercase mb-1">
-                                    Наименование Теста
-                                </label>
-                                <input
-                                    type="text"
-                                    value={titleState}
-                                    onChange={(e) => handleTitleChange(e.target.value)}
-                                    placeholder="ВВЕДИТЕ НАЗВАНИЕ..."
-                                    className="w-full bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs px-3 py-2 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-[9px] font-black text-zinc-600 uppercase mb-1">
-                                    Описание и Инструкции
-                                </label>
-                                <textarea
-                                    rows={2}
-                                    value={descriptionState}
-                                    onChange={(e) => handleDescriptionChange(e.target.value)}
-                                    placeholder="УКАЖИТЕ ОСНОВНЫЕ ТРЕБОВАНИЯ И ВВОДНЫЕ..."
-                                    className="w-full bg-zinc-100 text-zinc-950 placeholder-zinc-500 text-xs p-2.5 font-bold border-2 border-zinc-400 outline-hidden focus:border-amber-600 uppercase tracking-wider clip-corner resize-none"
-                                />
-                            </div>
                         </div>
 
                         <div className="flex gap-4 justify-end pb-4 mb-2 border-b-2 border-zinc-400">

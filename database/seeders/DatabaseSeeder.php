@@ -77,11 +77,11 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 100; $i++) {
             Test::factory()->create([
                 'user_id' => $admin->id,
+                'is_published' => $i < 50
             ]);
             usleep(1000);
         }
 
-        // Generate 20 safe, progressive attempts for the root user with staggered timestamps
         for ($i = 0; $i < 20; $i++) {
             TestAttempt::factory()
                 ->forRandomExistingTest($rootUser)

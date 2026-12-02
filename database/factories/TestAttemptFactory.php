@@ -54,7 +54,7 @@ class TestAttemptFactory extends Factory
         $userId = $user instanceof User ? $user->id : $user;
 
         // Pick a random test that does NOT belong to this user
-        $test = Test::where('user_id', '!=', $userId)->inRandomOrder()->first();
+        $test = Test::where('user_id', '!=', $userId)->where('is_published', true)->inRandomOrder()->first();
 
         if (!$test) {
             throw new \Exception(
