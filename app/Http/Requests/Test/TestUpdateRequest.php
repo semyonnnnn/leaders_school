@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Test;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class TestUpdateRequest extends FormRequest
 {
@@ -12,6 +13,9 @@ class TestUpdateRequest extends FormRequest
             'id' => ['required', 'numeric'],
             'title' => ['required', 'string', 'min:3', 'max:255'],
             'description' => ['required', 'string', 'min:3', 'max:255'],
+            'is_published' => ['required', 'boolean'],
+            'material_ids'   => ['nullable', 'array', 'required_if:is_published,true,1', 'min:1'],
+
             'questions' => ['required', 'array'],
             'questions.*.id' => [
                 'required',
@@ -43,6 +47,16 @@ class TestUpdateRequest extends FormRequest
             'description.string' => 'Описание должно быть строкой.',
             'description.min' => 'Описание должно содержать не менее 3 символов.',
             'description.max' => 'Описание не должно превышать 255 символов.',
+
+            'is_published.required' => 'Необходимы данные по публикации.',
+            'is_published.boolean' => 'Переменная по публикации должна быть логической.',
+
+            'material_ids.required_if' => 'Нельзя опубликовать тест без прикрепленных материалов.',
+            'material_ids.array'       => 'Материалы должны быть переданы в виде списка.',
+            'material_ids.*.integer'   => 'Некорректный идентификатор материала.',
+            'material_ids.*.exists'    => 'Выбранный материал не существует.',
+
+
 
             'questions.required' => 'Тест должен содержать вопросы.',
             'questions.array' => 'Вопросы должны быть представлены в виде массива.',

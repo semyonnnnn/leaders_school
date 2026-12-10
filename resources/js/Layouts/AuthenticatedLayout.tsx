@@ -20,7 +20,7 @@ export default function Authenticated({
         flash?: FlashProps;
     };
     const user = auth.user;
-    console.log('RENDER - flash:', flash);
+
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
 
@@ -29,13 +29,9 @@ export default function Authenticated({
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
     useEffect(() => {
-        console.log('EFFECT FIRED - flash.message:', flash?.success);
         if (flash?.message) {
-            console.log('SETTING successMessage to:', flash.message);
             const lastShown = sessionStorage.getItem('lastFlashNotice');
-            console.log('lastShown was:', lastShown);
             if (lastShown === flash.message) {
-                console.log('SKIPPED — matched lastShown');
                 return;
             }
             sessionStorage.setItem('lastFlashNotice', flash.message);
@@ -152,8 +148,8 @@ export default function Authenticated({
 
             <main className="relative z-10 pt-14 pb-12">
                 {header && (
-                    <div className="mx-auto mb-6 px-4 sm:px-8">
-                        <div className="clip-corner relative overflow-hidden border border-zinc-300 bg-zinc-300 p-4">
+                    <div className="mx-auto px-2 sm:px-2">
+                        <div className="clip-corner relative overflow-hidden border border-zinc-300 bg-zinc-400 px-4 py-2">
                             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-size-[10px_10px] opacity-[0.01]"></div>
                             <div className="relative z-10 text-sm font-bold tracking-wider text-zinc-900 uppercase">
                                 {header}

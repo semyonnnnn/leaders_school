@@ -201,19 +201,6 @@ export interface TestMaterial {
     link: string;
 }
 
-export interface Test {
-    id: number;
-    title: string;
-    description: string | null;
-    content: TestContent;
-    is_published: boolean;
-    user_id: number;
-    user?: User;
-    questions_count?: number;
-    created_at: string;
-    updated_at: string;
-    materials?: TestMaterial[];
-}
 
 export interface FlashProps {
     message?: string | null;
@@ -255,4 +242,13 @@ export interface Test {
     maxPoints: number; // <-- Add this property
     content?: QuestionItem[] | { questions: QuestionItem[] };
     questions?: QuestionItem[];
+    
+    
+    is_published: boolean;
+    user_id: number;
+    author: string;
+    questions_count?: number;
+    created_at: string;
+    updated_at: string;
+    materials?: TestMaterial[];
 }

@@ -31,6 +31,7 @@ class TestAttemptRepository
     {
 
         return Test::select(['id', 'title', 'description', 'content', 'user_id', 'created_at', 'updated_at'])
+            ->with('user:id,name')
             ->with('materials:id,title')
             ->whereHas('testAttempts', function ($query) use ($userId) {
                 $query->where('user_id', $userId);
@@ -53,6 +54,7 @@ class TestAttemptRepository
                     'user_id' => $test->user_id,
                     'created_at' => $this->formatTimestamp($test->created_at),
                     'updated_at' => $this->formatTimestamp($test->updated_at),
+                    'author' => $test->user->name,
 
                     'attempts_count' => $test->test_attempts_count,
                     'latest_attempt_at' => $this->formatTimestamp($test->latest_attempt),
@@ -67,6 +69,7 @@ class TestAttemptRepository
     public function getAvailableTests(int $userId)
     {
         return Test::select(['id', 'title', 'description', 'content', 'user_id', 'created_at', 'updated_at'])
+            ->with('user:id,name')
             ->with('materials:id,title')
             ->where('user_id', '!=', $userId)
             ->where('is_published', true)
@@ -82,6 +85,7 @@ class TestAttemptRepository
                     'user_id' => $test->user_id,
                     'created_at' => $this->formatTimestamp($test->created_at),
                     'updated_at' => $this->formatTimestamp($test->updated_at),
+                    'author' => $test->user->name,
 
                     'questions_count' => count($test->content ?? []),
                     'materials' => TestService::getMaterialsWithLink($test->materials),
@@ -94,6 +98,7 @@ class TestAttemptRepository
     public function getMyTests(int $userId)
     {
         return Test::select(['id', 'title', 'description', 'content', 'user_id', 'created_at', 'updated_at'])
+            ->with('user:id,name')
             ->with('materials:id,title')
             ->where('user_id', $userId)
             ->latest()
@@ -107,6 +112,7 @@ class TestAttemptRepository
                     'user_id' => $test->user_id,
                     'created_at' => $this->formatTimestamp($test->created_at),
                     'updated_at' => $this->formatTimestamp($test->updated_at),
+                    'author' => $test->user->name,
 
                     'questions_count' => count($test->content ?? []),
                     'materials' => TestService::getMaterialsWithLink($test->materials),

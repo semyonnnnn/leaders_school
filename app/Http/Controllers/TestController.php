@@ -97,7 +97,11 @@ class TestController extends Controller
 
     public function edit(int $id)
     {
-        $test = Test::findOrFail($id);
+        $test = Test::with('materials:id,title')->findOrFail($id);
+        // dd($test);
+        $materials = Material::query()
+            ->orderBy('id', 'asc')
+            ->get(['id', 'title']);
 
         $content = is_string($test->content) ? json_decode($test->content, true) : $test->content;
         // dd($content);
@@ -107,10 +111,13 @@ class TestController extends Controller
             'title' => $test->title,
             'description' => $test->description,
             'questions' => $content,
+            'is_published' => $test->is_published,
+            'materials' => $test->materials,
         ];
 
         return Inertia::render('Test/Edit', [
-            'test' => $testData
+            'test' => $testData,
+            'materials' => $materials,
         ]);
     }
 
@@ -118,18 +125,17 @@ class TestController extends Controller
     public function update(TestUpdateRequest $r)
     {
         $data = $r->validated();
-        $test = Test::find($r->id);
-        $test_name = $test['title'];
+        $test = Test::with('materials:id,title')->find($r->id);
 
-        // Prepare the data for update
         $updateData = [
             'title' => $data['title'],
             'description' => $data['description'],
-            'content' => $data['questions'], // Laravel will automatically cast to JSON
+            'content' => $data['questions'],
             'is_published' => $data['is_published'] ?? $test->is_published,
         ];
 
         $test->update($updateData);
+        $test->materials()->sync($data['material_ids'] ?? []);
 
         return redirect()->route('tests.index', ['tab' => 'my'])->with('success', "Тест '{$data['title']}' успешно обновлён!");
     }

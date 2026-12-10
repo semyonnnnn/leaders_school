@@ -28,6 +28,7 @@ const TestCard: React.FC<TestCardProps> = ({
                 <span className="text-xs font-black tracking-widest text-zinc-500 uppercase">
                     #ТЕСТ-{test.id.toString().padStart(4, '0')}
                 </span>
+                <span>{test.author}</span>
             </div>
 
             <div className="mb-6 flex flex-1 flex-col justify-between">

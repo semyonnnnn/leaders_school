@@ -1,9 +1,7 @@
 # MAKE
 
-- ability to publish test [only when material is appended]
-- show test author on the card
----
 - warning popup same as in phone_list
+---
 - divide message and submessage -> submessage has allowed formats
 - display: docx, doc, xlsx, xls, csv
 - test metadata
