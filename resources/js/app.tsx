@@ -4,18 +4,25 @@ import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { ThemeProvider } from "@/components/Providers/ThemeProvider";
+import AppLayout from "@/Layouts/AppLayout";
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
-import { ThemeProvider } from "@/components/Providers/ThemeProvider";
-
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
-    resolve: (name) =>
-        resolvePageComponent(
+    resolve: async (name) => {
+        const page: any = await resolvePageComponent(
             `./Pages/${name}.tsx`,
             import.meta.glob('./Pages/**/*.tsx'),
-        ),
+        );
+
+        page.default.layout ??= (pageNode: React.ReactNode) => (
+            <AppLayout>{pageNode}</AppLayout>
+        );
+
+        return page;
+    },
     setup({ el, App, props }) {
         const WrappedApp = (
             <ThemeProvider defaultTheme="light" storageKey='vite-ui-theme'>

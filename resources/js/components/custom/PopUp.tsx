@@ -1,11 +1,17 @@
 interface PopUpProps {
     message: string;
     handleClick: () => void;
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
 }
 
-const PopUp = ({ message, handleClick }: PopUpProps) => {
+const PopUp = ({ message, handleClick, onMouseEnter, onMouseLeave }: PopUpProps) => {
     return (
-        <div onClick={() => handleClick()}
+        <div
+            onClick={() => handleClick()}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+
             className="bottom-6 right-6 z-100 w-86 bg-zinc-100 border border-amber-600/40 p-4 text-amber-800 font-mono shadow-[4px_4px_0px_rgba(100,100,100,1)] clip-corner ac-scanline fixed overflow-hidden select-none animate-[slideIn_0.2s_ease-out_forwards]">
 
             {/* Tactical Corner Overlays */}

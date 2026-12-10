@@ -1,7 +1,14 @@
 # MAKE
 
-- warning popup same as in phone_list
+- basically move all functionality into AppLayout.tsx:
+    -   materials:
+        a. устранить
+    ------------------------------
+    -   users
 ---
+- make left side of tests header smaller
+- english message in edit - materials [might be connected to either is it published or not]
+- add ability to publish in Create.tsx of Test
 - divide message and submessage -> submessage has allowed formats
 - display: docx, doc, xlsx, xls, csv
 - test metadata

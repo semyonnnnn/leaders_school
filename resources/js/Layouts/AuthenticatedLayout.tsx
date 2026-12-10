@@ -1,58 +1,34 @@
-import ApplicationLogo from '@/components/custom/ApplicationLogo';
-import { PopUp } from '@/components/custom/PopUp';
-import ResponsiveNavLink from '@/components/custom/ResponsiveNavLink';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { FlashProps } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
-import { PropsWithChildren, ReactNode, useEffect, useState } from 'react';
+import { PropsWithChildren, ReactNode, useEffect, useState, useRef } from 'react';
+///////////////////////////////////////////////////////////////
+import ApplicationLogo from '@/components/custom/ApplicationLogo';
+import ResponsiveNavLink from '@/components/custom/ResponsiveNavLink';
 
 export default function Authenticated({
     header,
     children,
 }: PropsWithChildren<{ header?: ReactNode }>) {
-    const { auth, flash } = usePage().props as {
+    const { auth } = usePage().props as {
         auth: any;
-        flash?: FlashProps;
     };
     const user = auth.user;
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
 
-    // Centralized handle for ubiquitous success notifications —
-    // the ONLY place flash.message is read and shown app-wide.
-    const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (flash?.message) {
-            const lastShown = sessionStorage.getItem('lastFlashNotice');
-            if (lastShown === flash.message) {
-                return;
-            }
-            sessionStorage.setItem('lastFlashNotice', flash.message);
-
-            setSuccessMessage(flash.message);
-            const timer = setTimeout(() => {
-                setSuccessMessage(null);
-            }, 7000);
-            return () => clearTimeout(timer);
-        }
-    }, [flash]);
 
     return (
         <div className="min-h-screen bg-[#121110]/70 font-mono text-zinc-900 selection:bg-zinc-900 selection:text-zinc-100">
             {/* Success Flash Popup */}
-            {successMessage && (
-                <PopUp
-                    message={successMessage}
-                    handleClick={() => setSuccessMessage(null)}
-                />
-            )}
+
+
 
             {/* TopAppBar - Core Tactical Header Chassis */}
             <header className="fixed top-0 z-40 flex w-full items-center justify-between border-b border-zinc-300 bg-zinc-50 px-4 select-none sm:px-8">

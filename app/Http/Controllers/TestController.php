@@ -48,7 +48,7 @@ class TestController extends Controller
     {
         $test = $testService->store($r->validated());
 
-        return redirect()->route('tests.index', ['tab' => 'my'])->with('message', "Тест '{$test['title']}' успешно создан!");
+        return redirect()->route('tests.index', ['tab' => 'my'])->with('success', "Тест '{$test['title']}' успешно создан!");
     }
 
     public function destroy(int $id)

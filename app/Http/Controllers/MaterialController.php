@@ -29,6 +29,8 @@ class MaterialController extends Controller
     public function destroy(int $id)
     {
         \App\Models\Material::destroy($id);
+
+        return redirect()->back()->with('success', '[ОБРАБОТКА ЗАВЕРШЕНА] ПАКЕТ ДАННЫХ УСТРАНЁН');
     }
 
     public function show(int $id)

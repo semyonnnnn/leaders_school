@@ -202,15 +202,12 @@ export interface TestMaterial {
 }
 
 
-export interface FlashProps {
-    message?: string | null;
-    success?: string | null;
-    error?: {
-        summary: string | null;
-        details: string[] | null;
-    } | null;
-    generated_users?: any; // Add specific user type here if applicable
+export interface FlashMessage {
+    id: string;
+    type: 'success' | 'error' | 'info';
+    message: string;
 }
+
 export interface ErrorTelemetryProps {
     summary: string | null;
     details: string[] | null;

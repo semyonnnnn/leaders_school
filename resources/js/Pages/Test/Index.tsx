@@ -184,6 +184,7 @@ export default function Index({
 
                 {/* PERSISTENT WRAPPER FOR TABS & CONTROLS */}
                 <div className="clip-corner relative z-10 flex flex-col gap-8 overflow-hidden rounded-xs border-2 border-zinc-400/90 bg-zinc-50 p-3 shadow-md md:p-8">
+                    {/* grid background */}
                     <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-size-[16px_16px] opacity-[0.04]"></div>
 
                     {WATERMARK_LAYOUT_MAP.map((position, idx) => (
