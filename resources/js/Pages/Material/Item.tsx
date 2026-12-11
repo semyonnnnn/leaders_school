@@ -185,7 +185,7 @@ export default function Item({ material }: PageProps<{ material: LearningMateria
                                 download
                                 className="text-xs md:text-sm text-amber-400 font-bold bg-amber-950/40 border border-amber-600 px-4 py-2 tracking-widest hover:bg-amber-500 hover:text-zinc-950 transition duration-150 uppercase cursor-pointer"
                             >
-                                [ СОХРАНИТЬ ]
+                                [ скачать ]
                             </a>
                         </div>
                     </div>

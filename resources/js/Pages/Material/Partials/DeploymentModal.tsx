@@ -53,8 +53,7 @@ const DeploymentModal: React.FC<DeploymentModalProps> = ({ isOpen, onClose }) =>
             show={isOpen}
             onClose={onClose}
             maxWidth="xl"
-            closeable={true}
-        >
+            closeable={true}>
             <form
                 onSubmit={(e) => {
                     e.preventDefault();

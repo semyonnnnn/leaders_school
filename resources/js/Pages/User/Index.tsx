@@ -1,7 +1,7 @@
 import { Pagination } from '@/components/custom/Pagination';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { ErrorTelemetry } from '@/Pages/User/ErrorTelemetry';
-import { FlashProps, PaginatedDataProps, User, UserIndexProps } from '@/types';
+import { PaginatedDataProps, User, UserIndexProps } from '@/types';
 import { Head, usePage } from '@inertiajs/react';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
@@ -33,23 +33,11 @@ export default function Index({ auth, users, roleLabels }: UserIndexProps) {
     const userRole = auth.user?.roles?.[0]?.toLowerCase();
     const canEdit = userRole === 'root' || userRole === 'admin';
 
-    const flash = (usePage().props as any).flash as FlashProps;
-
-    useEffect(() => {
-        // Intercept incoming flash notifications
-        if (flash?.message) {
-            setInfoMessage(flash.message);
-        } else if (flash?.success) {
-            setInfoMessage(flash.success);
-        }
-
-        if (flash?.error?.summary || flash?.error?.details) {
-            setErrorState({
-                summary: flash.error.summary ?? null,
-                details: flash.error.details ?? null,
-            });
-        }
-    }, [flash]);
+    console.table({
+        "canEdit": canEdit,
+        'userRole': userRole,
+        'auth': auth,
+    });
 
     const handleFetchAndOpenModal = (userId: number) => {
         setLoadingUserId(userId);
@@ -120,11 +108,11 @@ export default function Index({ auth, users, roleLabels }: UserIndexProps) {
                         {userList?.map((user) => {
                             const isThisUserLoading = loadingUserId === user.id;
 
+
                             return (
                                 <div
                                     key={user.id}
-                                    className="group relative flex flex-col overflow-hidden border border-zinc-200 bg-white/80 p-2 backdrop-blur-md transition-all duration-300 hover:border-amber-300 hover:bg-white hover:shadow-[0_4px_15px_rgba(245,158,11,0.1)]"
-                                >
+                                    className="group relative flex flex-col overflow-hidden border border-zinc-200 bg-white/80 p-2 backdrop-blur-md transition-all duration-300 hover:border-amber-300 hover:bg-white hover:shadow-[0_4px_15px_rgba(245,158,11,0.1)]">
                                     <div className="absolute top-0 bottom-0 left-0 w-0.75 bg-zinc-200 transition-colors duration-300 group-hover:bg-amber-500"></div>
                                     <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[8px_8px] opacity-[0.02]"></div>
                                     <div className="absolute top-1 right-1 z-10 h-2 w-2 border-t-2 border-r-2 border-zinc-200 transition-colors group-hover:border-amber-400"></div>

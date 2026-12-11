@@ -1,13 +1,10 @@
 # MAKE
 
-- basically move all functionality into AppLayout.tsx:
-    -   materials:
-        a. устранить
-    ------------------------------
-    -   users
----
 - make left side of tests header smaller
+---
 - english message in edit - materials [might be connected to either is it published or not]
+- figure out how lower part of users work and it doesn't
+- right upload removes error of wrong upload [materials]
 - add ability to publish in Create.tsx of Test
 - divide message and submessage -> submessage has allowed formats
 - display: docx, doc, xlsx, xls, csv

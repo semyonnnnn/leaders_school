@@ -64,8 +64,7 @@ const EditUserModal: React.FC<EditUserModalProps> = ({
         <Modal show={isOpen} onClose={onClose} closeable={!processing} maxWidth="3xl">
             <form
                 onSubmit={handleSubmit}
-                className="relative block w-full bg-zinc-100 border-2 border-zinc-400 p-6 shadow-2xl clip-corner font-mono text-left z-50 ac-scanline overflow-hidden text-zinc-800"
-            >
+                className="relative block w-full bg-zinc-100 border-2 border-zinc-400 p-6 shadow-2xl clip-corner font-mono text-left z-50 ac-scanline overflow-hidden text-zinc-800">
                 {/* Элементы статического шума и сетки терминала */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden z-40 opacity-20">
                     <div
