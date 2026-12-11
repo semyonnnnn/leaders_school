@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { CoverProps } from "@/types";
 
-
 const MaterialCover: React.FC<CoverProps> = ({ item }) => {
     const [imgError, setImgError] = useState(false);
-    const hasValidImage = item.img && item.img.length > 0 && !imgError;
+
+    const isValidUrl =
+        typeof item.img === "string" &&
+        (item.img.startsWith("http://") ||
+            item.img.startsWith("https://") ||
+            item.img.startsWith("/"));
+
+    const hasValidImage = isValidUrl && !imgError;
 
     return (
         <div className="w-full aspect-square relative overflow-hidden bg-zinc-200/80 border border-zinc-400/80 clip-corner group shadow-inner">
@@ -14,7 +20,7 @@ const MaterialCover: React.FC<CoverProps> = ({ item }) => {
                 <div className="w-full h-full relative">
                     <div className="absolute inset-0 bg-zinc-900/10 mix-blend-multiply z-10 pointer-events-none"></div>
                     <img
-                        src={`http://googleusercontent.com/profile/picture/${item.img}`}
+                        src={item.img}
                         alt={`${item.title}`}
                         onError={() => setImgError(true)}
                         className="block w-full h-full object-cover filter contrast-115 brightness-95 sepia-15 group-hover:scale-103 transition-transform duration-700"
@@ -44,4 +50,4 @@ const MaterialCover: React.FC<CoverProps> = ({ item }) => {
     );
 };
 
-export { MaterialCover }
+export { MaterialCover };

@@ -52,8 +52,6 @@ export default function AppLayout({ children }: PropsWithChildren) {
     };
 
     useEffect(() => {
-        console.log("flash:", flash);
-
         if (!flash?.message) { return; }
         if (sessionStorage.getItem('lastFlashNotice') === flash.message) {
             return;

@@ -20,10 +20,6 @@ export default function Index({ materials }: PageProps<UploadType>) {
     }>({ isOpen: false, title: "", id: '' });
     const [item, setItem] = useState<string>('');
 
-    useEffect(() => {
-        console.log(item)
-    }, [item]);
-
 
     const REPLICATED_WATERMARK_TEXT = "материалы";
     const WATERMARK_LAYOUT_MAP = ["left-[3%]", "left-[62%]"];

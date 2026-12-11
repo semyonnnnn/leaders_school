@@ -239,7 +239,6 @@ export default function Edit({ auth, test, materials = [] }: EditProps) {
         put(route('tests.update', test.id));
     };
 
-    console.log(errors)
     return (
         <AuthenticatedLayout
             header={

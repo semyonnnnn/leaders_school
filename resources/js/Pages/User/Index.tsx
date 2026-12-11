@@ -33,12 +33,6 @@ export default function Index({ auth, users, roleLabels }: UserIndexProps) {
     const userRole = auth.user?.roles?.[0]?.toLowerCase();
     const canEdit = userRole === 'root' || userRole === 'admin';
 
-    console.table({
-        "canEdit": canEdit,
-        'userRole': userRole,
-        'auth': auth,
-    });
-
     const handleFetchAndOpenModal = (userId: number) => {
         setLoadingUserId(userId);
 

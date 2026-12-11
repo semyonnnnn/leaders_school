@@ -1,6 +1,6 @@
 # MAKE
 
-- make left side of tests header smaller
+- make left side of tests header smaller, make into unified component
 ---
 - english message in edit - materials [might be connected to either is it published or not]
 - figure out how lower part of users work and it doesn't
@@ -23,6 +23,8 @@
 
 # FIX
 
+- probably do no allow for same names for materials with same extension [check if they allow now]
+- 413 Request Entity Too Large nginx/1.31.8 [downloads -> Гусев С.М..pdf]
 - TestButton and related Index scales
 - error disappears on new upload
 - warnings in console on materials page load
