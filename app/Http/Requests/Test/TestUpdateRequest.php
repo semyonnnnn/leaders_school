@@ -14,7 +14,7 @@ class TestUpdateRequest extends FormRequest
             'title' => ['required', 'string', 'min:3', 'max:255'],
             'description' => ['required', 'string', 'min:3', 'max:255'],
             'is_published' => ['required', 'boolean'],
-            'material_ids'   => ['nullable', 'array', 'required_if:is_published,true,1', 'min:1'],
+            'material_ids'   => ['nullable', 'array', 'required_if:is_published,true,1'],
 
             'questions' => ['required', 'array'],
             'questions.*.id' => [

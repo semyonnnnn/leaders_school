@@ -1,9 +1,7 @@
 # MAKE
 
-- make left side of tests header smaller, make into unified component
----
-- english message in edit - materials [might be connected to either is it published or not]
 - figure out how lower part of users work and it doesn't
+---
 - right upload removes error of wrong upload [materials]
 - add ability to publish in Create.tsx of Test
 - divide message and submessage -> submessage has allowed formats

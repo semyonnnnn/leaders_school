@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { PasswordGenerator } from '../Material/Partials/PasswordGenerator';
 import { EditUserModal } from './EditUserModal';
 import { UploadUsersPanel } from './UploadUsersPanel';
+import { HeaderPixel } from '@/components/custom/HeaderPixel';
 
 export default function Index({ auth, users, roleLabels }: UserIndexProps) {
     const isPaginated = !Array.isArray(users);
@@ -89,14 +90,22 @@ export default function Index({ auth, users, roleLabels }: UserIndexProps) {
                 <div className="relative z-10 overflow-hidden rounded-xs border border-zinc-300/90 bg-zinc-50 p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
                     <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-size-[12px_12px] opacity-[0.03]"></div>
 
-                    <div className="relative z-10 mb-6 flex items-center justify-between border-b border-zinc-950 pb-3">
+                    <HeaderPixel
+                        title="Реестр системных субъектов"
+                        count={totalCount}
+                        countLabel="СУБЪЕКТОВ_В_СИСТЕМЕ"
+                        description="Управление учетными записями и правами доступа"
+                        badgePosition="right"
+                    />
+
+                    {/* <div className="relative z-10 mb-6 flex items-center justify-between border-b border-zinc-950 pb-3">
                         <h1 className="text-xl font-black tracking-widest text-zinc-900 uppercase">
                             [ РЕЕСТР_СИСТЕМНЫХ_СУБЪЕКТОВ ]
                         </h1>
                         <div className="border border-zinc-300/70 bg-zinc-200 px-2 py-1 text-[10px] font-bold tracking-wider text-zinc-500">
                             [ {totalCount}_СУБЪЕКТОВ_В_СИСТЕМЕ ]
                         </div>
-                    </div>
+                    </div> */}
 
                     <div className="relative z-10 grid grid-cols-1 gap-2 md:grid-cols-2">
                         {userList?.map((user) => {
